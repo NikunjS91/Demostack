@@ -1,0 +1,338 @@
+/* DemoStack Calculator Styles - Minecraft Edition */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --minecraft-grass: #7cbd50;
+    --minecraft-dirt: #8b5a3c;
+    --minecraft-stone: #7d7d7d;
+    --minecraft-wood: #9c7544;
+    --minecraft-coal: #2f2f2f;
+    --minecraft-iron: #d8d8d8;
+    --minecraft-gold: #fcee4b;
+    --minecraft-diamond: #5decf5;
+    --minecraft-emerald: #17dd62;
+    --minecraft-redstone: #ff0000;
+    --minecraft-dark: #1a1a1a;
+    --minecraft-text: #ffffff;
+    --minecraft-shadow: #000000;
+}
+
+body {
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+    background: linear-gradient(180deg, #87ceeb 0%, #4a9eff 50%, #2d5a87 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--minecraft-text);
+    padding: 20px;
+    image-rendering: pixelated;
+    position: relative;
+    overflow: hidden;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px),
+        repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    background: var(--minecraft-grass);
+    border-top: 8px solid #5a9c3e;
+    z-index: 0;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    background: var(--minecraft-wood);
+    border: 8px solid var(--minecraft-dirt);
+    box-shadow: 
+        inset -4px -4px 0 rgba(0,0,0,0.3),
+        inset 4px 4px 0 rgba(255,255,255,0.1),
+        8px 8px 0 rgba(0,0,0,0.4),
+        0 0 0 4px var(--minecraft-dark);
+    padding: 30px;
+    position: relative;
+    z-index: 2;
+    image-rendering: pixelated;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    text-shadow: 4px 4px 0 var(--minecraft-shadow);
+}
+
+header h1 {
+    color: var(--minecraft-text);
+    font-size: 1.2em;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    line-height: 1.6;
+}
+
+header h1 i {
+    color: var(--minecraft-diamond);
+}
+
+header p {
+    color: var(--minecraft-iron);
+    font-size: 0.5em;
+    margin-top: 10px;
+    line-height: 1.4;
+    text-shadow: 2px 2px 0 var(--minecraft-shadow);
+}
+
+.calculator {
+    background: var(--minecraft-stone);
+    border: 6px solid var(--minecraft-dark);
+    box-shadow: 
+        inset -3px -3px 0 rgba(0,0,0,0.4),
+        inset 3px 3px 0 rgba(255,255,255,0.1);
+    padding: 20px;
+}
+
+.display {
+    background: var(--minecraft-coal);
+    border: 4px solid var(--minecraft-dark);
+    box-shadow: 
+        inset 0 0 0 2px var(--minecraft-stone),
+        inset 4px 4px 8px rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    margin-bottom: 20px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    text-align: right;
+    font-family: 'Press Start 2P', monospace;
+}
+
+.expression {
+    color: var(--minecraft-emerald);
+    font-size: 0.6em;
+    min-height: 24px;
+    margin-bottom: 10px;
+    word-wrap: break-word;
+    text-shadow: 2px 2px 0 var(--minecraft-shadow);
+}
+
+.result {
+    color: var(--minecraft-text);
+    font-size: 1.4em;
+    font-weight: bold;
+    word-wrap: break-word;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 3px 3px 0 var(--minecraft-shadow);
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.btn {
+    padding: 20px;
+    font-size: 1em;
+    font-family: 'Press Start 2P', monospace;
+    border: none;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    font-weight: bold;
+    color: var(--minecraft-text);
+    text-shadow: 2px 2px 0 var(--minecraft-shadow);
+    position: relative;
+    image-rendering: pixelated;
+    border: 4px solid;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.2);
+}
+
+.btn:active {
+    transform: translateY(2px);
+    filter: brightness(0.9);
+}
+
+.btn.number {
+    background: var(--minecraft-iron);
+    border-color: #ffffff;
+    box-shadow: 
+        inset -2px -2px 0 rgba(0,0,0,0.3),
+        inset 2px 2px 0 rgba(255,255,255,0.3),
+        0 4px 0 #999999;
+}
+
+.btn.number:active {
+    box-shadow: 
+        inset 2px 2px 0 rgba(0,0,0,0.3),
+        0 2px 0 #999999;
+}
+
+.btn.operator {
+    background: var(--minecraft-gold);
+    border-color: #ffff80;
+    box-shadow: 
+        inset -2px -2px 0 rgba(0,0,0,0.3),
+        inset 2px 2px 0 rgba(255,255,255,0.3),
+        0 4px 0 #c9b52d;
+    color: var(--minecraft-dark);
+}
+
+.btn.operator:active {
+    box-shadow: 
+        inset 2px 2px 0 rgba(0,0,0,0.3),
+        0 2px 0 #c9b52d;
+}
+
+.btn.clear {
+    background: var(--minecraft-redstone);
+    border-color: #ff6666;
+    box-shadow: 
+        inset -2px -2px 0 rgba(0,0,0,0.3),
+        inset 2px 2px 0 rgba(255,255,255,0.3),
+        0 4px 0 #cc0000;
+}
+
+.btn.clear:active {
+    box-shadow: 
+        inset 2px 2px 0 rgba(0,0,0,0.3),
+        0 2px 0 #cc0000;
+}
+
+.btn.equals {
+    background: var(--minecraft-emerald);
+    border-color: #4dffa6;
+    box-shadow: 
+        inset -2px -2px 0 rgba(0,0,0,0.3),
+        inset 2px 2px 0 rgba(255,255,255,0.3),
+        0 4px 0 #0fa844;
+}
+
+.btn.equals:active {
+    box-shadow: 
+        inset 2px 2px 0 rgba(0,0,0,0.3),
+        0 2px 0 #0fa844;
+}
+
+.error-message {
+    color: var(--minecraft-redstone);
+    font-size: 0.5em;
+    margin-top: 10px;
+    min-height: 20px;
+    text-align: center;
+    font-weight: 500;
+    text-shadow: 2px 2px 0 var(--minecraft-shadow);
+    font-family: 'Press Start 2P', monospace;
+    line-height: 1.4;
+}
+
+footer {
+    text-align: center;
+    margin-top: 20px;
+    color: var(--minecraft-text);
+    font-size: 0.5em;
+    text-shadow: 2px 2px 0 var(--minecraft-shadow);
+    position: relative;
+    z-index: 2;
+    line-height: 1.4;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+    
+    header h1 {
+        font-size: 0.9em;
+    }
+    
+    header p {
+        font-size: 0.4em;
+    }
+    
+    .result {
+        font-size: 1.1em;
+    }
+    
+    .expression {
+        font-size: 0.5em;
+    }
+    
+    .btn {
+        padding: 15px;
+        font-size: 0.8em;
+    }
+    
+    footer {
+        font-size: 0.4em;
+    }
+}
+
+/* Animation for errors */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
+    20%, 40%, 60%, 80% { transform: translateX(8px); }
+}
+
+.shake {
+    animation: shake 0.5s;
+}
+
+/* Minecraft block texture effect */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.container::before {
+    content: '🧱';
+    position: absolute;
+    top: -30px;
+    right: -20px;
+    font-size: 3em;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(3px 3px 0 rgba(0,0,0,0.3));
+}
+
+.container::after {
+    content: '⛏️';
+    position: absolute;
+    bottom: -25px;
+    left: -25px;
+    font-size: 2.5em;
+    animation: float 3s ease-in-out infinite 1.5s;
+    filter: drop-shadow(3px 3px 0 rgba(0,0,0,0.3));
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'calculator/css/style.css' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-calculator"></i> DemoStack Calculator</h1>
+            <p>A modern web-based calculator built with Django</p>
+        </header>
+        
+        <main>
+            <div class="calculator">
+                <div class="display">
+                    <div class="expression" id="expression"></div>
+                    <div class="result" id="result">0</div>
+                </div>
+                
+                <div class="buttons">
+                    <!-- Row 1 -->
+                    <button class="btn clear" onclick="clearAll()">C</button>
+                    <button class="btn clear" onclick="clearEntry()">CE</button>
+                    <button class="btn operator" onclick="deleteLast()">⌫</button>
+                    <button class="btn operator" onclick="appendToDisplay('/')">/</button>
+                    
+                    <!-- Row 2 -->
+                    <button class="btn number" onclick="appendToDisplay('7')">7</button>
+                    <button class="btn number" onclick="appendToDisplay('8')">8</button>
+                    <button class="btn number" onclick="appendToDisplay('9')">9</button>
+                    <button class="btn operator" onclick="appendToDisplay('*')">×</button>
+                    
+                    <!-- Row 3 -->
+                    <button class="btn number" onclick="appendToDisplay('4')">4</button>
+                    <button class="btn number" onclick="appendToDisplay('5')">5</button>
+                    <button class="btn number" onclick="appendToDisplay('6')">6</button>
+                    <button class="btn operator" onclick="appendToDisplay('-')">-</button>
+                    
+                    <!-- Row 4 -->
+                    <button class="btn number" onclick="appendToDisplay('1')">1</button>
+                    <button class="btn number" onclick="appendToDisplay('2')">2</button>
+                    <button class="btn number" onclick="appendToDisplay('3')">3</button>
+                    <button class="btn operator" onclick="appendToDisplay('+')">+</button>
+                    
+                    <!-- Row 5 -->
+                    <button class="btn number" onclick="appendToDisplay('0')" style="grid-column: span 2;">0</button>
+                    <button class="btn number" onclick="appendToDisplay('.')">.</button>
+                    <button class="btn equals" onclick="calculate()">=</button>
+                </div>
+                
+                <div class="error-message" id="error-message"></div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2025 DemoStack Calculator - Built with Django & Modern Web Technologies</p>
+        </footer>
+    </div>
+    
+    <script src="{% static 'calculator/js/calculator.js' %}"></script>
+</body>
+</html>
